@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Stats Grab Bag &middot; Measures of Variability Review</title>
+<meta name="description" content="A digital grab-bag review game for 5-number summary, IQR, outliers, standard deviation, and variance." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="scene">
+
+  <header class="header">
+    <p class="eyebrow">Review Session &middot; Measures of Variability</p>
+    <h1 class="title">Grab Bag</h1>
+    <p class="subtitle">Pull a ticket. Beat the clock. Check your work.</p>
+
+    <div class="progress-row">
+      <div class="progress-rail" aria-hidden="true">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <p class="progress-label" id="progressLabel">50 tickets left in the bag</p>
+    </div>
+
+    <div class="controls">
+      <button id="drawBtn" class="draw-btn">
+        <span class="draw-btn-icon">&#127903;</span>
+        <span>Draw a Ticket</span>
+      </button>
+      <button id="soundBtn" class="icon-btn" aria-label="Toggle sound" title="Toggle sound">&#128266;</button>
+      <button id="resetBtn" class="reset-btn">Reset Bag</button>
+    </div>
+  </header>
+
+  <main class="grid" id="grid" aria-label="Question tickets, numbered 1 through 50">
+    <!-- 50 ticket tiles injected by script.js -->
+  </main>
+
+  <p class="all-done-banner" id="allDoneBanner" hidden>&#127881; The bag is empty &mdash; every ticket has been drawn. Nice work!</p>
+
+  <footer class="footer">
+    <p>Intro to Statistics &middot; Week 2&ndash;3 Cumulative Review</p>
+  </footer>
+
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalQuestion">
+    <button class="modal-close" id="modalClose" aria-label="Close question">&#10005;</button>
+
+    <p class="modal-eyebrow">Ticket #<span id="modalNumber">1</span></p>
+    <p class="modal-question" id="modalQuestion"></p>
+
+    <div class="timer-panel">
+      <div class="timer-display" id="timerDisplay">3:00</div>
+      <div class="timer-controls">
+        <button id="timerToggle" class="timer-btn">Pause</button>
+        <button id="timerSkip" class="timer-btn timer-btn-ghost">Skip timer</button>
+      </div>
+    </div>
+
+    <button class="reveal-btn" id="revealBtn">Show the Answer</button>
+
+    <div class="answer-section" id="answerSection" hidden>
+      <div class="answer-divider"></div>
+      <p class="answer-label">Answer</p>
+      <p class="answer-text" id="answerText"></p>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
